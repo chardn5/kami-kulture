@@ -9,6 +9,7 @@ import { Menu, ShoppingBag, X } from "lucide-react";
 
 const links = [
   { href: "/products", label: "Shop" },
+  { href: "/size-guide", label: "Size Guide" },
   { href: "/shipping-returns", label: "Shipping" },
   { href: "/track-order", label: "Track Order" },
 ];
@@ -30,8 +31,8 @@ export default function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 border-b border-[#f7f1df]/10 bg-[#0f0f0c]/88 backdrop-blur-xl">
-        <div className="kk-container flex h-16 items-center justify-between">
+      <header className="sticky top-0 z-40 border-b border-[#f6f5f7]/10 bg-[#101014]">
+        <div className="kk-container flex h-16 items-center justify-between gap-2">
           {/* Brand */}
           <Link
             href="/"
@@ -46,17 +47,14 @@ export default function Navbar() {
               priority
             />
             <span className="flex flex-col leading-none">
-              <span className="text-sm font-black uppercase text-[#f7f1df]">
+              <span className="text-sm font-black uppercase text-[#f6f5f7]">
                 Kami Kulture
-              </span>
-              <span className="mt-1 text-[11px] font-medium text-[#35d7f2]">
-                Anime-inspired apparel
               </span>
             </span>
           </Link>
 
           {/* Desktop nav */}
-          <nav className="hidden items-center gap-1 text-sm md:flex">
+          <nav aria-label="Main navigation" className="hidden items-center gap-1 text-sm md:flex">
             {links.map((l) => {
               const active =
                 l.href !== "/"
@@ -66,10 +64,11 @@ export default function Navbar() {
                 <Link
                   key={l.href}
                   href={l.href}
+                  aria-current={active ? "page" : undefined}
                   className={`kk-focus rounded-md px-3 py-2 transition ${
                     active
-                      ? "bg-[#f7f1df] text-black"
-                      : "text-[#f7f1df]/78 hover:bg-[#f7f1df]/8 hover:text-[#f7f1df]"
+                      ? "bg-[#f6f5f7] text-black"
+                      : "text-[#f6f5f7]/78 hover:bg-[#f6f5f7]/8 hover:text-[#f6f5f7]"
                   }`}
                 >
                   {l.label}
@@ -83,14 +82,14 @@ export default function Navbar() {
             {/* Cart button (desktop & mobile) */}
             <button
               onClick={() => setCartOpen(true)}
-              className="kk-focus relative inline-flex h-10 items-center gap-2 rounded-md border border-[#f7f1df]/18 bg-[#f7f1df]/6 px-3 text-sm font-semibold text-[#f7f1df] transition hover:bg-[#f7f1df]/12"
+              className="kk-focus relative inline-flex h-10 items-center gap-2 rounded-md border border-[#f6f5f7]/18 bg-[#f6f5f7]/6 px-3 text-sm font-semibold text-[#f6f5f7] transition hover:bg-[#f6f5f7]/12"
               aria-label="Open cart"
             >
               {/* bag icon */}
               <ShoppingBag size={18} aria-hidden="true" />
               <span className="hidden sm:inline">Cart</span>
               {count > 0 && (
-                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-[#d6ff57] px-1.5 text-[10px] font-black leading-5 text-black">
+                <span className="ml-1 inline-flex min-w-5 items-center justify-center rounded-full bg-[#ff775f] px-1.5 text-[10px] font-black leading-5 text-black">
                   {count}
                 </span>
               )}
@@ -98,7 +97,7 @@ export default function Navbar() {
 
             {/* Mobile toggle */}
             <button
-              className="kk-focus inline-flex h-10 items-center gap-2 rounded-md border border-[#f7f1df]/18 px-3 text-sm font-semibold md:hidden"
+              className="kk-focus inline-flex h-10 items-center gap-2 rounded-md border border-[#f6f5f7]/18 px-3 text-sm font-semibold md:hidden"
               onClick={() => setOpen((v) => !v)}
               aria-expanded={open}
               aria-controls="mobile-menu"
@@ -114,7 +113,8 @@ export default function Navbar() {
         {open && (
           <nav
             id="mobile-menu"
-            className="border-t border-[#f7f1df]/10 bg-[#0f0f0c] md:hidden"
+            aria-label="Main navigation"
+            className="border-t border-[#f6f5f7]/10 bg-[#101014] md:hidden"
           >
             <div className="kk-container flex flex-col gap-2 py-3 text-sm">
               {links.map((l) => {
@@ -126,9 +126,10 @@ export default function Navbar() {
                   <Link
                     key={l.href}
                     href={l.href}
+                    aria-current={active ? "page" : undefined}
                     onClick={() => setOpen(false)}
                     className={`kk-focus rounded-md px-3 py-2 ${
-                      active ? "bg-[#f7f1df] text-black" : "text-[#f7f1df]/82"
+                      active ? "bg-[#f6f5f7] text-black" : "text-[#f6f5f7]/82"
                     }`}
                   >
                     {l.label}

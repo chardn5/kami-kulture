@@ -270,7 +270,7 @@ export default function CheckoutPage() {
         <h1 className="text-3xl font-black">
           {hydrated ? "Your cart is empty" : "Loading your cart"}
         </h1>
-        <p className="mt-3 text-[#f7f1df]/65">
+        <p className="mt-3 text-[#f6f5f7]/65">
           {hydrated ? "Find your next daily rotation." : "Just a moment."}
         </p>
         {hydrated && (
@@ -288,14 +288,13 @@ export default function CheckoutPage() {
     <div className="kk-container py-8 md:py-12">
       <Link
         href="/products"
-        className="kk-focus inline-flex items-center gap-2 text-sm text-[#f7f1df]/65"
+        className="kk-focus inline-flex items-center gap-2 text-sm text-[#f6f5f7]/65"
       >
         <ArrowLeft size={16} /> Continue shopping
       </Link>
-      <div className="mb-8 mt-6">
-        <p className="kk-eyebrow">Checkout</p>
-        <h1 className="mt-2 text-3xl font-black md:text-4xl">Make it yours.</h1>
-        <p className="mt-3 text-sm text-[#f7f1df]/65">
+      <div className="kk-page-heading mt-6">
+        <h1 className="mt-2 text-3xl font-black md:text-4xl">Checkout</h1>
+        <p className="mt-3 text-sm text-[#f6f5f7]/65">
           Your items, your address, one final total before you pay.
         </p>
       </div>
@@ -307,12 +306,12 @@ export default function CheckoutPage() {
           <fieldset disabled={busy}>
             <CheckoutForm onValidChange={setCustomer} />
           </fieldset>
-          <p className="mt-5 text-xs leading-5 text-[#f7f1df]/55">
+          <p className="mt-5 text-xs leading-5 text-[#f6f5f7]/55">
             Your address is shared with our production partner to confirm
             delivery availability and fulfill your order.
           </p>
         </section>
-        <aside className="self-start border-t border-white/15 pt-5 lg:sticky lg:top-24 lg:border-t-0 lg:pt-0">
+        <aside className="kk-summary min-w-0 self-start lg:sticky lg:top-24">
           <h2 className="text-lg font-bold">2. Review & pay</h2>
           <ul className="mt-5 divide-y divide-white/10">
             {summaryItems.map((i) => (
@@ -331,10 +330,10 @@ export default function CheckoutPage() {
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-bold">{i.title}</p>
-                  <p className="mt-1 text-xs text-[#f7f1df]/60">
+                  <p className="mt-1 text-xs text-[#f6f5f7]/60">
                     {i.color} / {i.size}
                   </p>
-                  <p className="mt-3 text-xs text-[#f7f1df]/60">
+                  <p className="mt-3 text-xs text-[#f6f5f7]/60">
                     Qty {i.qty} · {formatPrice(i.price)} each
                   </p>
                 </div>
@@ -345,7 +344,7 @@ export default function CheckoutPage() {
             ))}
           </ul>
           <form className="mt-5 grid gap-2" onSubmit={event => { event.preventDefault(); setDiscountCode(discountInput.trim().toUpperCase()); setRetry(n => n + 1); }}>
-            <label htmlFor="discount-code" className="text-xs font-bold uppercase text-[#f7f1df]/60">Discount code</label>
+            <label htmlFor="discount-code" className="text-xs font-bold uppercase text-[#f6f5f7]/60">Discount code</label>
             <div className="flex gap-2">
               <input id="discount-code" value={discountInput} onChange={event => setDiscountInput(event.target.value)} maxLength={80} autoComplete="off" disabled={busy} className="h-11 min-w-0 flex-1 rounded border border-white/20 bg-transparent px-3 text-sm" />
               <button type="submit" disabled={busy || loading || !customer} className="kk-focus rounded border border-white/20 px-4 text-sm font-bold disabled:opacity-40">Apply</button>
@@ -357,7 +356,7 @@ export default function CheckoutPage() {
               <dt>Items</dt>
               <dd>{formatPrice(quote?.personalOffer?.retailSubtotal ?? subtotal)}</dd>
             </div>
-            {quote?.personalOffer && <div className="flex justify-between gap-4 text-[#d6ff57]"><dt>Personal order · markup waived</dt><dd>-{formatPrice(quote.personalOffer.discount)}</dd></div>}
+            {quote?.personalOffer && <div className="flex justify-between gap-4 text-[#ff775f]"><dt>Personal order · markup waived</dt><dd>-{formatPrice(quote.personalOffer.discount)}</dd></div>}
             <div className="flex justify-between gap-4">
               <dt>Standard shipping</dt>
               <dd>
@@ -373,7 +372,7 @@ export default function CheckoutPage() {
               <dd>{formatPrice(quote?.pricing.total ?? subtotal)}</dd>
             </div>
           </dl>
-          <p className="mt-3 text-xs leading-5 text-[#f7f1df]/55">
+          <p className="mt-3 text-xs leading-5 text-[#f6f5f7]/55">
             Made to order in 3-7 business days before shipping. Carrier transit
             time varies by destination. Import charges may apply on arrival.
           </p>
@@ -388,14 +387,14 @@ export default function CheckoutPage() {
                   setQuote(null);
                   setRetry((n) => n + 1);
                 }}
-                className="kk-focus mt-2 inline-flex items-center gap-2 text-[#35d7f2]"
+                className="kk-focus mt-2 inline-flex items-center gap-2 text-[#8ae1e7]"
               >
                 <RefreshCw size={14} /> Refresh quote
               </button>
             </div>
           )}
           {!customer && (
-            <p className="mt-5 text-sm text-[#f7f1df]/65">
+            <p className="mt-5 text-sm text-[#f6f5f7]/65">
               Complete your delivery details to confirm shipping and unlock
               payment.
             </p>
@@ -408,7 +407,7 @@ export default function CheckoutPage() {
             <div ref={cardRef} style={{ colorScheme: "light" }} />
           </div>
           {!sdkReady && !paymentError && (
-            <p role="status" className="mt-2 text-xs text-[#f7f1df]/55">
+            <p role="status" className="mt-2 text-xs text-[#f6f5f7]/55">
               Loading payment options...
             </p>
           )}
@@ -427,13 +426,13 @@ export default function CheckoutPage() {
             </p>
           )}
           {paymentPending && !busy && <button type="button" onClick={() => void checkPayment.current()} className="kk-focus mt-3 inline-flex items-center gap-2 border border-white/30 rounded px-4 py-3 text-sm font-bold"><RefreshCw size={16} /> Check payment status</button>}
-          <p className="mt-4 flex items-center gap-2 text-xs text-[#f7f1df]/60">
+          <p className="mt-4 flex items-center gap-2 text-xs text-[#f6f5f7]/60">
             <ShieldCheck size={15} />{" "}
             {IS_SANDBOX
               ? "PayPal sandbox · Test payments only"
               : "Secure payment through PayPal"}
           </p>
-          <p className="mt-4 text-xs leading-5 text-[#f7f1df]/50">
+          <p className="mt-4 text-xs leading-5 text-[#f6f5f7]/50">
             By placing an order you agree to our{" "}
             <Link className="underline" href="/terms">
               terms
@@ -450,7 +449,7 @@ export default function CheckoutPage() {
           </p>
           <Link
             href="/contact"
-            className="kk-focus mt-4 inline-block text-xs text-[#35d7f2]"
+            className="kk-focus mt-4 inline-block text-xs text-[#8ae1e7]"
           >
             Need help with checkout?
           </Link>

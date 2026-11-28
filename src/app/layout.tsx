@@ -32,18 +32,18 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0F0F0C",
+  themeColor: "#101014",
 };
 
 // ...imports unchanged
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className="kk-grid kk-page-shell min-h-screen text-[#f7f1df] antialiased">
+      <body className="kk-grid kk-page-shell min-h-screen text-[#f6f5f7] antialiased">
         {/* Skip link */}
         <a
           href="#content"
-          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-[#d6ff57] focus:px-3 focus:py-2 focus:text-black"
+          className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[80] focus:rounded-md focus:bg-[#ff775f] focus:px-3 focus:py-2 focus:text-black"
         >
           Skip to content
         </a>

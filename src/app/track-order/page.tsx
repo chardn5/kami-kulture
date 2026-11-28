@@ -137,17 +137,15 @@ function TrackOrderInner() {
   const statusMeta = getOrderStatusMeta(found?.status);
 
   return (
-    <div className="kk-container max-w-5xl py-10 sm:py-14">
-      <section className="grid gap-6 lg:grid-cols-[0.85fr_1.15fr] lg:items-start">
+    <div className="kk-paper">
+    <div className="kk-container kk-support">
+      <header className="kk-support-heading">
+        <h1>Track order</h1>
+        <p>Check production, carrier tracking, and delivery status.</p>
+      </header>
+      <section className="mt-7 grid gap-6 lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)] lg:items-start">
         <div>
-          <p className="text-sm font-black uppercase text-[#ff4f5f]">Order status</p>
-          <h1 className="mt-2 text-4xl font-black sm:text-5xl">Track order</h1>
-          <p className="mt-3 max-w-xl text-sm leading-6 text-[#f7f1df]/68 sm:text-base">
-            Enter the order ID and checkout email. Links from your receipt will fill this in
-            automatically.
-          </p>
-
-          <form onSubmit={onSubmit} className="mt-6 space-y-4 rounded-lg border border-[#f7f1df]/14 bg-[#171711] p-5">
+          <form onSubmit={onSubmit} className="kk-tracking-form space-y-4">
             <Input
               label="Order ID"
               placeholder="KK-YYMMDD-ABCDE"
@@ -164,7 +162,7 @@ function TrackOrderInner() {
               required
             />
             <button
-              className="kk-focus inline-flex h-11 items-center justify-center rounded-md bg-[#f7f1df] px-4 text-sm font-black text-black hover:bg-[#d6ff57] disabled:opacity-50"
+              className="kk-focus kk-button w-full disabled:opacity-50 sm:w-auto"
               disabled={loading || !orderID || !email}
               type="submit"
             >
@@ -172,37 +170,37 @@ function TrackOrderInner() {
             </button>
           </form>
 
-          {err ? <p className="mt-4 text-sm text-[#ff4f5f]">{err}</p> : null}
+          {err ? <p role="alert" className="mt-4 text-sm text-[#a52924]">{err}</p> : null}
         </div>
 
-        <div className="rounded-lg border border-[#f7f1df]/14 bg-[#171711] p-5" aria-live="polite">
+        <div className="kk-tracking-result min-w-0" aria-live="polite">
           {!result && !loading ? (
-            <div className="py-8">
-              <h2 className="text-xl font-black">Ready when you are</h2>
-              <p className="mt-2 text-sm leading-6 text-[#f7f1df]/58">
-                Your order status appears here after a successful lookup.
+            <div>
+              <h2 className="text-xl font-black">Where’s my order ID?</h2>
+              <p className="kk-paper-muted mt-2 text-sm leading-6">
+                It’s in your Kami Kulture receipt. Open the tracking link in that email to fill in your order details automatically.
               </p>
             </div>
           ) : loading ? (
             <div className="py-8">
               <h2 className="text-xl font-black">Checking order...</h2>
-              <p className="mt-2 text-sm text-[#f7f1df]/58">This usually takes a second.</p>
+              <p className="mt-2 text-sm kk-paper-muted">This usually takes a second.</p>
             </div>
           ) : found ? (
             <>
-              <div className="flex flex-col gap-3 border-b border-[#f7f1df]/10 pb-4 sm:flex-row sm:items-start sm:justify-between">
+              <div className="flex flex-col gap-3 border-b border-[var(--kk-paper-rule)] pb-4 sm:flex-row sm:items-start sm:justify-between">
                 <div>
-                  <p className="text-xs font-black uppercase text-[#f7f1df]/48">Current status</p>
+                  <p className="text-xs font-black uppercase kk-paper-muted">Current status</p>
                   <h2 className="mt-1 text-2xl font-black">{statusMeta.label}</h2>
-                  <p className="mt-1 max-w-md text-sm leading-6 text-[#f7f1df]/64">
+                  <p className="mt-1 max-w-md text-sm leading-6 kk-paper-muted">
                     {paymentTest ? PAYMENT_TEST_DESCRIPTION : statusMeta.customerDescription}
                   </p>
-                  {placedAt ? <p className="mt-1 text-sm text-[#f7f1df]/58">Placed {placedAt}</p> : null}
-                  {shippedAt ? <p className="mt-1 text-sm text-[#f7f1df]/58">Shipped {shippedAt}</p> : null}
-                  {deliveredAt ? <p className="mt-1 text-sm text-[#f7f1df]/58">Delivered {deliveredAt}</p> : null}
-                  {shipTo ? <p className="mt-1 text-sm text-[#f7f1df]/58">Ship to {shipTo}</p> : null}
+                  {placedAt ? <p className="mt-1 text-sm kk-paper-muted">Placed {placedAt}</p> : null}
+                  {shippedAt ? <p className="mt-1 text-sm kk-paper-muted">Shipped {shippedAt}</p> : null}
+                  {deliveredAt ? <p className="mt-1 text-sm kk-paper-muted">Delivered {deliveredAt}</p> : null}
+                  {shipTo ? <p className="mt-1 text-sm kk-paper-muted">Ship to {shipTo}</p> : null}
                   {found.printifyStatus ? (
-                    <p className="mt-1 text-sm text-[#f7f1df]/58">
+                    <p className="mt-1 text-sm kk-paper-muted">
                       Fulfillment status: {found.printifyStatus.replace(/[-_]+/g, ' ')}
                     </p>
                   ) : null}
@@ -212,36 +210,36 @@ function TrackOrderInner() {
                 </div>
               </div>
 
-              {!paymentTest && <div className="mt-5 grid gap-4 sm:grid-cols-4">
+              {!paymentTest && <div className="mt-5 grid grid-cols-2 gap-4 xl:grid-cols-4">
                 {ORDER_TRACKING_STEPS.map((step, index) => {
                   const isActive = !statusMeta.isProblem && statusMeta.phase >= step.phase;
                   return (
                     <div
                       key={step.title}
                       className={`border-l-2 pl-3 ${
-                        isActive ? 'border-[#d6ff57]' : 'border-[#f7f1df]/16'
+                        isActive ? 'border-[var(--kk-blue)]' : 'border-[var(--kk-paper-rule)]'
                       }`}
                     >
-                      <p className="text-xs font-black uppercase text-[#f7f1df]/44">Step {index + 1}</p>
-                      <p className={isActive ? 'mt-1 font-semibold text-[#f7f1df]' : 'mt-1 font-semibold text-[#f7f1df]/46'}>
+                      <p className="text-xs font-black uppercase kk-paper-muted">Step {index + 1}</p>
+                      <p className={isActive ? 'mt-1 font-semibold text-inherit' : 'mt-1 font-semibold kk-paper-muted'}>
                         {step.title}
                       </p>
-                      <p className="mt-1 text-xs leading-5 text-[#f7f1df]/54">{step.body}</p>
+                      <p className="mt-1 text-xs leading-5 kk-paper-muted">{step.body}</p>
                     </div>
                   );
                 })}
               </div>}
 
               {(found.trackingNumber || found.trackingUrl) ? (
-                <div className="mt-5 rounded-lg border border-[#d6ff57]/30 bg-[#d6ff57]/8 p-4">
-                  <p className="text-xs font-black uppercase text-[#d6ff57]">Carrier tracking</p>
-                  <p className="mt-2 break-all text-lg font-black text-[#f7f1df]">
+                <div className="mt-5 rounded-lg border border-[var(--kk-blue)]/30 bg-white p-4">
+                  <p className="text-xs font-black uppercase kk-paper-link">Carrier tracking</p>
+                  <p className="mt-2 break-all text-lg font-black text-inherit">
                     {[found.trackingCarrier?.toUpperCase(), found.trackingNumber].filter(Boolean).join(' ') || 'Tracking available'}
                   </p>
                   {found.trackingUrl ? (
                     <a
                       href={found.trackingUrl}
-                      className="kk-focus mt-3 inline-flex h-10 items-center rounded-md bg-[#f7f1df] px-3 text-sm font-black text-black hover:bg-[#d6ff57]"
+                      className="kk-focus kk-button mt-3"
                       rel="noopener noreferrer"
                       target="_blank"
                     >
@@ -253,17 +251,17 @@ function TrackOrderInner() {
 
               {items.length > 0 ? (
                 <div className="mt-5">
-                  <h3 className="text-sm font-black uppercase text-[#f7f1df]/52">Items</h3>
-                  <ul className="mt-2 divide-y divide-[#f7f1df]/10">
+                  <h3 className="text-sm font-black uppercase kk-paper-muted">Items</h3>
+                  <ul className="mt-2 divide-y divide-[var(--kk-paper-rule)]">
                     {items.map((item, index) => (
                       <li key={`${item.sku ?? item.title}-${index}`} className="flex gap-4 py-3">
                         <div className="min-w-0 flex-1">
-                          <p className="font-semibold text-[#f7f1df]">{item.title}</p>
-                          <p className="mt-1 text-sm text-[#f7f1df]/58">
+                          <p className="font-semibold text-inherit">{item.title}</p>
+                          <p className="mt-1 text-sm kk-paper-muted">
                             {[item.color, item.size].filter(Boolean).join(' / ') || 'Standard'} / Qty {item.qty}
                           </p>
                         </div>
-                        <p className="shrink-0 text-sm font-semibold text-[#f7f1df]">
+                        <p className="shrink-0 text-sm font-semibold text-inherit">
                           {formatMoney(item.unitPrice, currency)}
                         </p>
                       </li>
@@ -272,20 +270,20 @@ function TrackOrderInner() {
                 </div>
               ) : null}
 
-              <div className="mt-5 space-y-2 border-t border-[#f7f1df]/10 pt-4 text-sm">
-                <div className="flex justify-between gap-4 text-[#f7f1df]/64">
+              <div className="mt-5 space-y-2 border-t border-[var(--kk-paper-rule)] pt-4 text-sm">
+                <div className="flex justify-between gap-4 kk-paper-muted">
                   <span>Subtotal</span>
                   <span>{formatMoney(found.amountSubtotal ?? found.amountTotal, currency)}</span>
                 </div>
-                <div className="flex justify-between gap-4 text-[#f7f1df]/64">
+                <div className="flex justify-between gap-4 kk-paper-muted">
                   <span>Shipping</span>
                   <span>{formatMoney(found.amountShipping, currency)}</span>
                 </div>
-                <div className="flex justify-between gap-4 text-[#f7f1df]/64">
+                <div className="flex justify-between gap-4 kk-paper-muted">
                   <span>Tax</span>
                   <span>{formatMoney(found.amountTax, currency)}</span>
                 </div>
-                <div className="flex justify-between gap-4 pt-2 text-lg font-black text-[#f7f1df]">
+                <div className="flex justify-between gap-4 pt-2 text-lg font-black text-inherit">
                   <span>Total</span>
                   <span>{formatMoney(found.amountTotal, currency)}</span>
                 </div>
@@ -294,13 +292,13 @@ function TrackOrderInner() {
           ) : (
             <div className="py-8">
               <h2 className="text-xl font-black">No match found</h2>
-              <p className="mt-2 text-sm leading-6 text-[#f7f1df]/58">
+              <p className="mt-2 text-sm leading-6 kk-paper-muted">
                 Check the order ID and use the exact email from checkout. If it still fails, reply
                 to your receipt or contact support.
               </p>
               <a
                 href="mailto:orders@kamikulture.com"
-                className="kk-focus mt-5 inline-flex h-11 items-center justify-center rounded-md border border-[#f7f1df]/18 px-4 text-sm font-semibold hover:bg-[#f7f1df]/8"
+                className="kk-focus mt-5 inline-flex h-11 items-center justify-center rounded-md border border-[var(--kk-paper-rule)] px-4 text-sm font-semibold hover:bg-white"
               >
                 Contact support
               </a>
@@ -312,17 +310,18 @@ function TrackOrderInner() {
       <div className="mt-8 flex flex-col gap-3 sm:flex-row">
         <Link
           href="/products"
-          className="kk-focus inline-flex h-11 items-center justify-center rounded-md border border-[#f7f1df]/18 px-4 text-sm font-semibold hover:bg-[#f7f1df]/8"
+          className="kk-focus inline-flex h-11 items-center justify-center rounded-md border border-[var(--kk-paper-rule)] px-4 text-sm font-semibold hover:bg-white"
         >
           Browse more designs
         </Link>
         <a
           href="mailto:orders@kamikulture.com"
-          className="kk-focus inline-flex h-11 items-center justify-center rounded-md border border-[#f7f1df]/18 px-4 text-sm font-semibold hover:bg-[#f7f1df]/8"
+          className="kk-focus inline-flex h-11 items-center justify-center rounded-md border border-[var(--kk-paper-rule)] px-4 text-sm font-semibold hover:bg-white"
         >
           Contact support
         </a>
       </div>
+    </div>
     </div>
   );
 }

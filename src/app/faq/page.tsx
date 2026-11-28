@@ -41,14 +41,14 @@ export const metadata = {
 
 export default function FaqPage() {
   return (
-    <div className="kk-container max-w-3xl py-12 text-[#f7f1df]">
-      <p className="text-sm font-black uppercase text-[#d6ff57]">Help center</p>
+    <div className="kk-container max-w-3xl py-12 text-[#f6f5f7]">
+      <p className="text-sm font-black uppercase text-[#ff775f]">Help center</p>
       <h1 className="mt-2 text-3xl font-black">FAQ</h1>
       <div className="mt-8 space-y-3">
         {faqs.map((faq) => (
-          <section key={faq.question} className="rounded-lg border border-[#f7f1df]/12 bg-[#171711] p-5">
+          <section key={faq.question} className="rounded-lg border border-[#f6f5f7]/12 bg-[#1a1a20] p-5">
             <h2 className="text-lg font-black">{faq.question}</h2>
-            <p className="mt-2 text-sm leading-6 text-[#f7f1df]/66">{faq.answer}</p>
+            <p className="mt-2 text-sm leading-6 text-[#f6f5f7]/66">{faq.answer}</p>
           </section>
         ))}
       </div>

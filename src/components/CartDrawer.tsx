@@ -44,7 +44,7 @@ export default function CartDrawer({
           if (e.clientX < box.left || e.clientX > box.right) onClose();
         }
       }}
-      className="kk-dialog m-0 ml-auto h-dvh max-h-none w-full max-w-md border-l border-white/15 bg-[#11110d] p-0 text-[#f7f1df]"
+      className="kk-dialog m-0 ml-auto h-dvh max-h-none w-full max-w-md border-l border-white/15 bg-[#11110d] p-0 text-[#f6f5f7]"
     >
       <div className="flex h-full flex-col">
         <header className="flex items-center justify-between border-b border-white/15 p-5">
@@ -52,7 +52,7 @@ export default function CartDrawer({
             <h2 id="cart-title" className="text-xl font-black">
               Your cart
             </h2>
-            <p className="mt-1 text-xs text-[#f7f1df]/55">
+            <p className="mt-1 text-xs text-[#f6f5f7]/55">
               {hydrated
                 ? `${count} item${count === 1 ? "" : "s"}`
                 : "Loading..."}
@@ -71,11 +71,11 @@ export default function CartDrawer({
         <div className="flex-1 overflow-y-auto">
           {!items.length ? (
             <div className="px-6 py-16 text-center">
-              <ShoppingBag size={32} className="mx-auto text-[#35d7f2]" />
+              <ShoppingBag size={32} className="mx-auto text-[#8ae1e7]" />
               <h3 className="mt-5 text-lg font-bold">
                 Room for a new favorite.
               </h3>
-              <p className="mt-2 text-sm text-[#f7f1df]/60">
+              <p className="mt-2 text-sm text-[#f6f5f7]/60">
                 Your next daily tee is waiting.
               </p>
               <Link
@@ -106,7 +106,7 @@ export default function CartDrawer({
                       <p className="text-sm font-bold leading-5">{i.title}</p>
                       <button
                         type="button"
-                        className="kk-focus p-1 text-[#f7f1df]/55 hover:text-[#ff4f5f]"
+                        className="kk-focus p-1 text-[#f6f5f7]/55 hover:text-[#ff4f5f]"
                         title="Remove item"
                         aria-label={`Remove ${i.title}`}
                         onClick={() => remove(i.sku, i.size, i.color)}
@@ -114,11 +114,11 @@ export default function CartDrawer({
                         <Trash2 size={16} />
                       </button>
                     </div>
-                    <p className="mt-1 text-xs text-[#f7f1df]/60">
+                    <p className="mt-1 text-xs text-[#f6f5f7]/60">
                       {i.color} / {i.size}
                     </p>
                     <div className="mt-4 flex items-center justify-between gap-3">
-                      <label className="flex items-center gap-2 text-xs text-[#f7f1df]/60">
+                      <label className="flex items-center gap-2 text-xs text-[#f6f5f7]/60">
                         Qty
                         <input
                           aria-label={`Quantity for ${i.title}`}
@@ -154,7 +154,7 @@ export default function CartDrawer({
               <p>Subtotal (USD)</p>
               <p>{formatPrice(subtotal)}</p>
             </div>
-            <p className="mt-2 text-xs leading-5 text-[#f7f1df]/55">
+            <p className="mt-2 text-xs leading-5 text-[#f6f5f7]/55">
               Delivery options and shipping cost are confirmed for your address
               at checkout.
             </p>
@@ -168,7 +168,7 @@ export default function CartDrawer({
             <button
               type="button"
               onClick={onClose}
-              className="kk-focus mt-3 w-full py-2 text-sm text-[#f7f1df]/70"
+              className="kk-focus mt-3 w-full py-2 text-sm text-[#f6f5f7]/70"
             >
               Continue shopping
             </button>

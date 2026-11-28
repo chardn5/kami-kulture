@@ -28,8 +28,8 @@ type Props = {
 // Styling
 // ───────────────────────────────────────────────────────────────────────────────
 const inputClass =
-  "h-11 w-full rounded-md border border-[#f7f1df]/16 bg-[#0f0f0c] px-3 text-sm text-[#f7f1df] placeholder:text-[#f7f1df]/38 caret-[#f7f1df]";
-const inputStyle: React.CSSProperties = { WebkitTextFillColor: "#f7f1df" };
+  "h-11 w-full rounded-md border border-[#f6f5f7]/16 bg-[#101014] px-3 text-sm text-[#f6f5f7] placeholder:text-[#f6f5f7]/38 caret-[#f6f5f7]";
+const inputStyle: React.CSSProperties = { WebkitTextFillColor: "#f6f5f7" };
 
 // ───────────────────────────────────────────────────────────────────────────────
 // Reference lists
@@ -152,7 +152,7 @@ export default function CheckoutForm({ onValidChange, initialValues }: Props) {
     <div className="flex flex-col gap-1">
       <label
         htmlFor={`checkout-${name}`}
-        className="text-xs font-black uppercase text-[#f7f1df]/58"
+        className="text-xs font-black uppercase text-[#f6f5f7]/58"
       >
         {label}
       </label>
@@ -332,7 +332,7 @@ export default function CheckoutForm({ onValidChange, initialValues }: Props) {
       <button
         type="button"
         onClick={() => reset()}
-        className="kk-focus justify-self-start rounded-md text-xs font-semibold text-[#f7f1df]/54 hover:text-[#35d7f2]"
+        className="kk-focus justify-self-start rounded-md text-xs font-semibold text-[#f6f5f7]/54 hover:text-[#8ae1e7]"
       >
         Clear form
       </button>

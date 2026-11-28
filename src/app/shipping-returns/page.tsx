@@ -1,3 +1,5 @@
+import Link from 'next/link';
+
 export const metadata = {
   title: "Shipping & Returns",
   description: "Production times, shipping, returns and exchanges.",
@@ -7,20 +9,31 @@ const lastUpdated = "October 25, 2026";
 
 export default function ShippingReturnsPage() {
   return (
-    <div className="kk-container max-w-3xl py-12 text-[#f7f1df]">
-      <p className="text-sm font-black uppercase text-[#ff4f5f]">Order support</p>
-      <h1 className="mt-2 text-3xl font-black">Shipping & Returns</h1>
-      <p className="mt-2 text-sm text-[#f7f1df]/58">Last updated: {lastUpdated}</p>
+    <div className="kk-paper">
+    <div className="kk-container kk-support">
+      <header className="kk-support-heading">
+        <h1>Shipping &amp; returns</h1>
+        <p>Last updated: {lastUpdated}</p>
+      </header>
+      <nav aria-label="Shipping and returns sections" className="kk-support-links">
+        <a href="#production" className="kk-focus kk-paper-link">Production</a>
+        <a href="#shipping" className="kk-focus kk-paper-link">Shipping</a>
+        <a href="#returns" className="kk-focus kk-paper-link">Returns</a>
+        <a href="#changes" className="kk-focus kk-paper-link">Order changes</a>
+      </nav>
 
-      <div className="mt-6 space-y-6 rounded-lg border border-[#f7f1df]/12 bg-[#171711] p-6 text-sm leading-7 text-[#f7f1df]/72">
-        <h2 className="text-lg font-black text-[#f7f1df]">Production</h2>
+      <div className="kk-policy">
+        <section id="production" className="kk-support-section scroll-mt-24">
+        <h2>Production</h2>
         <p>
           Kami Kulture items are <strong>printed on demand</strong>. Most orders need{" "}
           <strong>3-7 business days</strong> for production before the package is handed to
           the carrier.
         </p>
 
-        <h2 className="text-lg font-black text-[#f7f1df]">Shipping</h2>
+        </section>
+        <section id="shipping" className="kk-support-section scroll-mt-24">
+        <h2>Shipping</h2>
         <ul className="list-disc space-y-1 pl-5">
           <li>Shipping is calculated for your actual items and delivery address before payment.</li>
           <li>Checkout confirms whether standard delivery is available for your destination. If no rate is available, payment stays disabled.</li>
@@ -32,7 +45,10 @@ export default function ShippingReturnsPage() {
         </ul>
         <p>We do not promise a delivery date before a carrier estimate is available. If you need a shirt for a particular event, contact support before ordering. Multiple items may ship separately.</p>
 
-        <h2 className="text-lg font-black text-[#f7f1df]">Returns & Exchanges</h2>
+        <Link href="/track-order" className="kk-focus kk-paper-link inline-block underline">Track an order</Link>
+        </section>
+        <section id="returns" className="kk-support-section scroll-mt-24">
+        <h2>Returns &amp; exchanges</h2>
         <p>
           Defective, damaged, misprinted, or incorrect items are eligible for review within{" "}
           <strong>30 days of delivery</strong>. Because each item is made after purchase,
@@ -41,19 +57,23 @@ export default function ShippingReturnsPage() {
         </p>
         <p>
           Start a request at{" "}
-          <a href="mailto:support@kamikulture.com" className="text-[#35d7f2]">
+          <a href="mailto:support@kamikulture.com" className="kk-paper-link underline">
             support@kamikulture.com
           </a>{" "}
           with your order ID and clear photos if the item arrived damaged or incorrect.
         </p>
 
-        <h2 className="text-lg font-black text-[#f7f1df]">Cancellations & Address Changes</h2>
+        </section>
+        <section id="changes" className="kk-support-section scroll-mt-24">
+        <h2>Cancellations &amp; address changes</h2>
         <p>
           If the order has not entered production yet, contact us as soon as possible and we
           will try to update or cancel it. Once production starts, changes may no longer be
           possible.
         </p>
+        </section>
       </div>
+    </div>
     </div>
   );
 }

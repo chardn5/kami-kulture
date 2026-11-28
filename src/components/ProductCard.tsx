@@ -15,46 +15,43 @@ type Product = {
   variants?: Array<{ isAvailable?: boolean }>;
 };
 
-export default function ProductCard({ product }: { product: Product }) {
+export default function ProductCard({ product, heading: Heading = "h2" }: { product: Product; heading?: "h2" | "h3" }) {
   const thumbnail = productThumbnail(product.slug, product.images);
   const unavailable =
     product.variants && !product.variants.some((v) => v.isAvailable);
   return (
     <Link
       href={`/products/${product.slug}`}
-      className="kk-focus group block overflow-hidden rounded-lg border border-white/10 bg-[#171711] transition hover:border-[#35d7f2]/60"
+      className="kk-focus kk-plate group block min-w-0"
     >
-      <div className="relative aspect-square overflow-hidden bg-white">
+      <div className="kk-plate-image relative aspect-square overflow-hidden bg-white">
         <Image
           src={thumbnail}
           unoptimized
-          alt={product.title}
+          alt=""
           fill
-          sizes="(min-width:1024px) 45vw, (min-width:640px) 50vw, 100vw"
+          sizes="(min-width:1100px) 25vw, (min-width:768px) 33vw, 50vw"
           className="object-contain transition duration-300 group-hover:scale-[1.025]"
         />
         {unavailable && (
-          <span className="absolute left-3 top-3 rounded bg-black/80 px-3 py-1.5 text-xs font-semibold text-white">
+          <span className="absolute inset-x-2 top-2 w-fit max-w-[calc(100%-1rem)] rounded bg-black/80 px-2 py-1 text-xs font-semibold text-white">
             Currently unavailable
           </span>
         )}
-        <span className="absolute bottom-3 right-3 flex h-10 w-10 items-center justify-center rounded-md bg-[#f7f1df] text-black">
-          <ArrowUpRight size={20} />
+        <span className="kk-plate-arrow absolute bottom-2 right-2 flex h-8 w-8 items-center justify-center transition">
+          <ArrowUpRight size={17} aria-hidden="true" />
         </span>
       </div>
-      <div className="p-5">
-        <div className="flex items-start justify-between gap-4">
-          <h2 className="text-lg font-bold leading-6">{product.title}</h2>
-          <p className="shrink-0 font-semibold text-[#35d7f2]">
+      <div className="kk-plate-caption pb-3 pt-3">
+        <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+          <Heading className="break-words text-sm font-bold leading-5 group-hover:underline sm:text-base">{product.title}</Heading>
+          <p className="shrink-0 text-sm font-semibold">
             {formatPrice(product.price)}
           </p>
         </div>
-        <p className="mt-2 min-h-12 text-sm leading-6 text-[#f7f1df]/60">
-          {product.description}
-        </p>
-        <p className="mt-4 border-t border-white/10 pt-3 text-xs text-[#f7f1df]/50">
-          {product.colors?.length ? `${product.colors.length} colors · ` : ""}
-          Unisex fit · Printed to order
+        <p className="kk-plate-meta mt-1 text-xs leading-5">
+          {product.colors?.length ? `${product.colors.length} ${product.colors.length === 1 ? "color" : "colors"} · ` : ""}
+          Unisex fit
         </p>
       </div>
     </Link>

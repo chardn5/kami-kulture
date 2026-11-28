@@ -3,25 +3,10 @@
 
 import { useMemo, useState } from "react";
 import ProductCard from "@/components/ProductCard";
+import { Search } from "lucide-react";
+import type { CatalogProduct } from "@/lib/catalog";
 
-type Product = {
-  slug: string;
-  title: string;
-  price: number;
-  description?: string;
-  images?: string[];
-  tags?: string[];
-  createdAt?: string | number | Date;
-  rating?: number;
-  ratingCount?: number;
-  colors?: string[];
-  variants?: Array<{ isAvailable?: boolean }>;
-};
-
-type Props = {
-  initialProducts: Product[];
-  categories: string[];
-};
+const sizeOrder = ["S", "M", "L", "XL", "2XL", "3XL", "4XL", "5XL"];
 
 type SortKey =
   | "newest"
@@ -38,26 +23,26 @@ const sortLabels: Record<SortKey, string> = {
   "alpha-desc": "Name: Z-A",
 };
 
-export default function ProductsClient({ initialProducts, categories }: Props) {
+export default function ProductsClient({ initialProducts }: { initialProducts: CatalogProduct[] }) {
   const [query, setQuery] = useState("");
-  const [category, setCategory] = useState<string>("all");
+  const [size, setSize] = useState("");
   const [sort, setSort] = useState<SortKey>("newest");
+
+  const availableSizes = useMemo(() => {
+    const sizes = new Set(initialProducts.flatMap(p => (p.variants ?? [])
+      .flatMap(v => v.isAvailable && v.size ? [v.size] : [])));
+    return [...sizeOrder.filter(s => sizes.delete(s)), ...Array.from(sizes).sort()];
+  }, [initialProducts]);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
 
-    let list = initialProducts.filter((p) => {
-      const inCat =
-        category === "all" ||
-        (p.tags?.map((t) => t.toLowerCase()).includes(category.toLowerCase()) ??
-          false);
-
-      if (!q) return inCat;
+    const list = initialProducts.filter((p) => {
+      if (size && !p.variants?.some(v => v.size === size && v.isAvailable)) return false;
       const hay = `${p.title} ${p.description ?? ""}`.toLowerCase();
-      return inCat && hay.includes(q);
+      return hay.includes(q);
     });
-
-    list = [...list].sort((a, b) => {
+    return list.sort((a, b) => {
       switch (sort) {
         case "price-asc":
           return a.price - b.price;
@@ -77,72 +62,53 @@ export default function ProductsClient({ initialProducts, categories }: Props) {
       }
     });
 
-    return list;
-  }, [initialProducts, query, category, sort]);
+  }, [initialProducts, query, size, sort]);
 
   const hasFilters =
-    query.trim() !== "" || category !== "all" || sort !== "newest";
+    query.trim() !== "" || size !== "" || sort !== "newest";
 
   return (
-    <div className="kk-container py-10">
-      <div className="mb-8 flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
+    <div className="kk-paper">
+    <div className="kk-container kk-catalog">
+      <header className="kk-catalog-header">
         <div>
-          <p className="text-sm font-black uppercase text-[#ff4f5f]">Shop</p>
-          <h1 className="mt-2 text-4xl font-black text-[#f7f1df]">
-            All Products
-          </h1>
-          <p className="mt-2 text-sm text-[#f7f1df]/62">
-            {filtered.length} result{filtered.length === 1 ? "" : "s"} from the
-            current drop.
-          </p>
+          <h1>Anime graphic tees</h1>
+          <p>Original Kami Kulture designs, printed to order.</p>
         </div>
-
-        <label className="block w-full md:w-80">
-          <span className="mb-2 block text-xs font-black uppercase text-[#f7f1df]/58">
+        <label className="block w-full md:w-72">
+          <span className="mb-2 block text-xs font-bold uppercase">
             Search designs
           </span>
-          <input
+          <div className="relative">
+          <Search size={16} className="pointer-events-none absolute left-3 top-3.5 text-white/60" aria-hidden="true" />
+          <input type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Title or description"
-            className="h-11 w-full rounded-md border border-[#f7f1df]/16 bg-[#171711] px-3 text-sm text-[#f7f1df] placeholder:text-[#f7f1df]/38"
+            className="h-11 w-full pl-9 pr-3 text-sm"
           />
+          </div>
         </label>
-      </div>
+      </header>
 
-      <div className="mb-8 flex flex-col gap-4 border-y border-[#f7f1df]/10 py-4 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap gap-2">
-          <button
-            type="button"
-            onClick={() => setCategory("all")}
-            className={`kk-focus h-9 rounded-md px-3 text-sm font-semibold ${
-              category === "all"
-                ? "bg-[#f7f1df] text-black"
-                : "border border-[#f7f1df]/14 text-[#f7f1df]/72 hover:bg-[#f7f1df]/8"
-            }`}
-          >
-            All
-          </button>
-          {categories.map((c) => (
-            <button
-              key={c}
-              type="button"
-              onClick={() => setCategory(c)}
-              className={`kk-focus h-9 rounded-md px-3 text-sm font-semibold ${
-                category === c
-                  ? "bg-[#d6ff57] text-black"
-                  : "border border-[#f7f1df]/14 text-[#f7f1df]/72 hover:bg-[#f7f1df]/8"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
+      <div className="kk-catalog-tools">
+        {availableSizes.length > 0 && (
+          <label className="flex items-center gap-3 text-sm font-bold">
+            Size
+            <select value={size} onChange={e => setSize(e.target.value)} className="h-10 px-3 text-sm font-normal">
+              <option value="">All sizes</option>
+              {availableSizes.map(s => <option key={s} value={s}>{s}</option>)}
+            </select>
+          </label>
+        )}
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3">
+          <span role="status" className="kk-paper-muted mr-auto text-sm">
+            {filtered.length} design{filtered.length === 1 ? "" : "s"}
+          </span>
           <label
             htmlFor="sort"
-            className="text-xs font-black uppercase text-[#f7f1df]/58"
+            className="text-xs font-black uppercase text-[#f6f5f7]/58"
           >
             Sort
           </label>
@@ -150,7 +116,7 @@ export default function ProductsClient({ initialProducts, categories }: Props) {
             id="sort"
             value={sort}
             onChange={(e) => setSort(e.target.value as SortKey)}
-            className="h-10 rounded-md border border-[#f7f1df]/16 bg-[#171711] px-3 text-sm text-[#f7f1df]"
+            className="h-10 px-3 text-sm"
           >
             {Object.entries(sortLabels).map(([value, label]) => (
               <option key={value} value={value}>
@@ -162,20 +128,11 @@ export default function ProductsClient({ initialProducts, categories }: Props) {
       </div>
 
       {filtered.length > 0 ? (
-        <div className="grid gap-6 sm:grid-cols-2">
+        <div className="kk-product-grid" aria-label="Designs">
           {filtered.map((p) => (
             <ProductCard
               key={p.slug}
-              product={{
-                slug: p.slug,
-                title: p.title,
-                price: p.price,
-                images: p.images ?? [],
-                description: p.description,
-                tags: p.tags,
-                colors: p.colors,
-                variants: p.variants,
-              }}
+              product={p}
             />
           ))}
         </div>
@@ -184,11 +141,12 @@ export default function ProductsClient({ initialProducts, categories }: Props) {
           hasFilters={hasFilters}
           onClear={() => {
             setQuery("");
-            setCategory("all");
+            setSize("");
             setSort("newest");
           }}
         />
       )}
+    </div>
     </div>
   );
 }
@@ -201,15 +159,15 @@ function EmptyState({
   onClear: () => void;
 }) {
   return (
-    <div className="rounded-lg border border-[#f7f1df]/12 bg-[#171711] p-8 text-center">
-      <h3 className="text-lg font-black text-[#f7f1df]">No products found</h3>
-      <p className="mt-2 text-sm text-[#f7f1df]/62">
+    <div className="py-12 text-center">
+      <h2 className="text-lg font-black">No products found</h2>
+      <p className="kk-paper-muted mt-2 text-sm">
         Try a different search or clear the active filters.
       </p>
       {hasFilters ? (
         <button
           onClick={onClear}
-          className="kk-focus mt-5 inline-flex h-10 items-center justify-center rounded-md bg-[#f7f1df] px-4 text-sm font-black text-black"
+          className="kk-button mt-5"
         >
           Reset filters
         </button>
