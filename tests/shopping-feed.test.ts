@@ -32,3 +32,18 @@ test("feed includes purchasable variants with matching links, prices and mockups
   assert.equal(shoppingFeed(products.slice(0, 1), "https://example.com")?.match(/<item>/g)?.length, 2);
   assert.equal(shoppingFeed([], "https://example.com"), null);
 });
+
+test("feed uses hosted copies of known mockups and skips blocked external images", () => {
+  const source = "https://images-api.printify.com/mockup/6add9c0feee2532ed208bb08/78993/98445/training-arc-mode.jpg?camera_label=front";
+  const product: CatalogProduct = {
+    ...products[0],
+    variants: [
+      { ...products[0].variants![0], images: [source] },
+      { ...products[0].variants![1], images: ["https://images-api.printify.com/mockup/unrecognized.jpg?camera_label=front"] },
+    ],
+  };
+  const feed = shoppingFeed([product], "https://example.com")!;
+  assert.equal(feed.match(/<item>/g)?.length, 1);
+  assert.match(feed, /https:\/\/example\.com\/images\/shopping\/training-arc-mode\/ivory-front\.jpg/);
+  assert.doesNotMatch(feed, /images-api\.printify\.com/);
+});

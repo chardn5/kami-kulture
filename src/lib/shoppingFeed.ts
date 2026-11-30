@@ -23,6 +23,9 @@ export function shoppingFeed(products: CatalogProduct[], origin: string) {
       if (!variant.isAvailable || !sku || !size || !color || price === undefined || !Number.isFinite(price) || price <= 0 || seen.has(sku)) return [];
       const [image] = getVariantImages(product, color, variant);
       if (!image) return [];
+      const imageLink = new URL(image, origin);
+      // Printify disallows crawling of its mockup CDN; submit only hosted images.
+      if (imageLink.origin !== new URL(origin).origin) return [];
       seen.add(sku);
       const link = new URL(`/products/${slug}`, origin);
       link.searchParams.set("variant", sku);
@@ -33,7 +36,7 @@ export function shoppingFeed(products: CatalogProduct[], origin: string) {
         title: `${title} T-Shirt - ${color} / ${size}`,
         description,
         link: link.toString(),
-        image_link: new URL(image, origin).toString(),
+        image_link: imageLink.toString(),
         availability: "in_stock",
         price: `${price.toFixed(2)} USD`,
         condition: "new",
