@@ -16,6 +16,7 @@ import { formatPrice } from "@/lib/format";
 import { productThumbnail } from '@/lib/productThumbnail';
 import { useCart } from "@/lib/cartStore";
 import type { CatalogProduct } from "@/lib/catalog";
+import { getInitialVariant, getVariantImages } from "@/lib/productVariant";
 import { getGarment } from "@/data/garments";
 import SizeChart from "@/components/SizeChart";
 
@@ -28,21 +29,17 @@ const swatches: Record<string, string> = {
   "heather red": "#b74b55",
 };
 
-const sorryPhotos: Record<string, string[]> = {
-  white: ["Front.png"],
-  "light pink": ["Front (1).png"],
-  "heather red": ["Front (2).png", "Duo.png"],
-};
-
 export default function PDPClient({
   product,
   recs,
+  initialSku,
 }: {
   product: CatalogProduct;
   recs: CatalogProduct[];
+  initialSku?: string;
 }) {
   const available = product.variants?.filter((v) => v.isAvailable) ?? [];
-  const first = available[0];
+  const first = getInitialVariant(product, initialSku);
   const [color, setColor] = useState(first?.color ?? product.colors?.[0] ?? "");
   const [size, setSize] = useState(first?.size ?? product.sizes?.[0] ?? "");
   const [gallery, setGallery] = useState({ color, index: 0 });
@@ -52,15 +49,7 @@ export default function PDPClient({
   const variant = product.variants?.find(
     (v) => v.color === color && v.size === size,
   );
-  const colorVariant = product.variants?.find(
-    (v) => v.color === color && v.images?.length,
-  );
-  // Printify no longer serves these legacy variant mockups.
-  const localPhotos = product.slug === "sorryimlate" ? sorryPhotos[color.toLowerCase()] : undefined;
-  const sourceImages = localPhotos?.map(file => `/images/products/sorryimlate/${encodeURIComponent(file)}`)
-    ?? (colorVariant?.images?.length ? colorVariant.images : product.images);
-  const front = productThumbnail(product.slug, sourceImages);
-  const images = sourceImages.length ? [...new Set([front, ...sourceImages])].slice(0, 8) : [];
+  const images = getVariantImages(product, color, variant);
   const mainIndex =
     gallery.color === color && gallery.index < images.length
       ? gallery.index
@@ -124,7 +113,7 @@ export default function PDPClient({
                 fill
                 priority
                 sizes="(min-width:1024px) 55vw, 100vw"
-                className={localPhotos && mainIndex === 0 ? "kk-detail-front object-contain" : "object-contain"}
+                className={images[mainIndex].startsWith("/images/products/sorryimlate/") && mainIndex === 0 ? "kk-detail-front object-contain" : "object-contain"}
               />
             )}
           </div>

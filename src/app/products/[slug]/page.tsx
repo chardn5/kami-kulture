@@ -4,11 +4,13 @@ import {
   getCatalogProduct,
   getCatalogProducts,
   type CatalogProduct,
+  type CatalogVariant,
 } from "@/lib/catalog";
+import { getInitialVariant, getVariantImages } from "@/lib/productVariant";
+import { STOREFRONT_ORIGIN as SITE_URL } from "@/lib/storefrontOrigin";
 import PDPClient from "./PDPClient";
 import { notFound } from "next/navigation";
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kamikulture.com";
 const DEFAULT_DESC = "Anime-inspired designs printed on demand.";
 
 export const dynamic = "force-dynamic";
@@ -54,8 +56,10 @@ export async function generateMetadata({
 
 export default async function ProductPage({
   params,
+  searchParams,
 }: {
   params: Promise<{ slug: string }>;
+  searchParams: Promise<{ variant?: string | string[] }>;
 }) {
   const { slug } = await params;
   const products = await getCatalogProducts();
@@ -67,12 +71,15 @@ export default async function ProductPage({
   // simple recs (exclude current)
   const recs = products.filter((p) => p.slug !== product.slug).slice(0, 3);
 
-  const canonical = new URL(`/products/${slug}`, SITE_URL).toString();
+  const { variant: sku } = await searchParams;
+  const variant = getInitialVariant(product, sku);
+  const url = new URL(`/products/${slug}`, SITE_URL);
+  if (typeof sku === "string" && sku === variant?.sku) url.searchParams.set("variant", sku);
 
   return (
     <>
-      <ProductJsonLd product={product} url={canonical} />
-      <PDPClient product={product} recs={recs} />
+      <ProductJsonLd product={product} variant={variant} url={url.toString()} />
+      <PDPClient key={variant?.sku ?? slug} product={product} recs={recs} initialSku={variant?.sku} />
     </>
   );
 }
@@ -80,25 +87,30 @@ export default async function ProductPage({
 /** ---- JSON-LD (server-rendered) ---- */
 function ProductJsonLd({
   product,
+  variant,
   url,
 }: {
   product: CatalogProduct;
+  variant?: CatalogVariant;
   url: string;
 }) {
+  const images = getVariantImages(product, variant?.color ?? product.colors?.[0] ?? "", variant);
   const jsonLd = {
     "@context": "https://schema.org",
     "@type": "Product",
     name: product.title,
     description: product.description || undefined,
-    image: product.images.length ? product.images : undefined,
-    sku: product.variants?.find((variant) => variant.sku)?.sku || undefined,
+    image: images.length ? images.map((image) => new URL(image, SITE_URL).toString()) : undefined,
+    sku: variant?.sku,
+    color: variant?.color,
+    size: variant?.size,
     brand: { "@type": "Brand", name: "Kami Kulture" },
     offers: {
       "@type": "Offer",
       url,
       priceCurrency: "USD",
-      price: product.price.toFixed(2),
-      availability: product.variants?.some((v) => v.isAvailable)
+      price: (variant?.price ?? product.price).toFixed(2),
+      availability: variant?.isAvailable
         ? "https://schema.org/InStock"
         : "https://schema.org/OutOfStock",
     },
@@ -108,7 +120,7 @@ function ProductJsonLd({
     <script
       type="application/ld+json"
       suppressHydrationWarning
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd).replace(/</g, "\\u003c") }}
     />
   );
 }

@@ -1,6 +1,6 @@
 import type { MetadataRoute } from 'next';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kamikulture.com';
+import { STOREFRONT_ORIGIN as SITE_URL } from '@/lib/storefrontOrigin';
 
 export default function robots(): MetadataRoute.Robots {
   return {

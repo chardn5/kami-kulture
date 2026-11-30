@@ -1,7 +1,7 @@
 import type { MetadataRoute } from 'next';
 import { getCatalogProducts } from '@/lib/catalog';
 
-const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? 'https://kamikulture.com';
+import { STOREFRONT_ORIGIN as SITE_URL } from '@/lib/storefrontOrigin';
 
 export const dynamic = 'force-dynamic';
 
