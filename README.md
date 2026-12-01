@@ -45,6 +45,12 @@ Shipping is quoted for the actual address; previous flat-rate/free-shipping sett
 
 Order status and tracking synchronization use the existing cron and admin actions. Sandbox mode and manual fulfillment remain available.
 
+## Traffic Dashboard
+
+`/admin/traffic` shows opted-in visits, source categories, product activity, and conversions from confirmed live payments. Reports use Manila calendar days. Visits start over after 30 minutes of inactivity in the same tab; they are not unique people and are not backfilled.
+
+Apply the Prisma migrations before setting the server-only `TRAFFIC_ENABLED=true` and deploying. Leave it unset on previews unless using an isolated database. The existing authenticated daily cron removes visits older than 90 days, including their events and checkout attribution links, without changing orders.
+
 ## Checks & Deployment
 
 ```sh

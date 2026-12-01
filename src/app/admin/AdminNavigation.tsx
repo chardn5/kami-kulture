@@ -1,13 +1,14 @@
 'use client';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LayoutDashboard, Package, Palette, CreditCard, LogOut, ExternalLink } from 'lucide-react';
+import { LayoutDashboard, Package, Palette, CreditCard, ChartNoAxesColumnIncreasing, LogOut, ExternalLink } from 'lucide-react';
 
 const links = [
   { href: '/admin', label: 'Overview', icon: LayoutDashboard },
   { href: '/admin/orders', label: 'Orders', icon: Package },
   { href: '/admin/designs', label: 'Products', icon: Palette },
   { href: '/admin/payments', label: 'Payments', icon: CreditCard },
+  { href: '/admin/traffic', label: 'Traffic', icon: ChartNoAxesColumnIncreasing },
 ];
 export default function AdminNavigation() {
   const pathname = usePathname();

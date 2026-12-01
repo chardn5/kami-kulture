@@ -155,6 +155,35 @@ model PaymentEvent {
   @@index([orderId])
 }
 
+model TrafficVisit {
+  id        String   @id @db.Uuid
+  source    String
+  startedAt DateTime @default(now())
+  events    TrafficEvent[]
+  checkouts TrafficCheckout[]
+
+  @@index([startedAt])
+}
+
+model TrafficEvent {
+  id        String @id @db.Uuid
+  visitId   String @db.Uuid
+  visit     TrafficVisit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+  kind      String
+  path      String
+  occurredAt DateTime @default(now())
+
+  @@index([visitId])
+}
+
+model TrafficCheckout {
+  orderId String @id
+  visitId String @db.Uuid
+  visit   TrafficVisit @relation(fields: [visitId], references: [id], onDelete: Cascade)
+
+  @@index([visitId])
+}
+
 /// ===== Printify-synced catalog =====
 model Product {
   id           String   @id @default(cuid())

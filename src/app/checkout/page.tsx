@@ -7,6 +7,7 @@ import { ArrowLeft, AlertCircle, RefreshCw, ShieldCheck } from "lucide-react";
 import { useCart, useHydrateCart } from "@/lib/cartStore";
 import { formatPrice } from "@/lib/format";
 import { loadPayPalSDK } from "@/lib/paypalClient";
+import { checkoutTrafficVisitId } from "@/lib/trafficClient";
 import { parsePendingPayment, recoverCheckoutPayment, PENDING_PAYMENT_KEY, CONFIRMED_PAYMENT_KEY, type PendingCheckoutPayment } from '@/lib/checkoutRecovery';
 import CheckoutForm, {
   type NormalizedCheckout,
@@ -167,7 +168,7 @@ export default function CheckoutPage() {
           const response = await fetch("/api/paypal/create-order", {
             method: "POST",
             headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ quoteToken: current.token }),
+            body: JSON.stringify({ quoteToken: current.token, trafficVisitId: checkoutTrafficVisitId() }),
           });
           const result = await response.json();
           if (!response.ok || !result.id)

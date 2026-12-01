@@ -3,6 +3,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import StorefrontTraffic from "@/components/StorefrontTraffic";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://kamikulture.com";
 const DEFAULT_DESC = "Anime-inspired graphic tees for your daily rotation. Explore Kami Kulture shirts, find your fit, and get delivery rates at checkout.";
@@ -51,6 +52,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Navbar />
         <main id="content" className="min-h-[calc(100vh-9rem)]">{children}</main>
         <Footer />
+        {process.env.TRAFFIC_ENABLED === 'true' && <StorefrontTraffic />}
       </body>
     </html>
   );

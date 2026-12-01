@@ -1,10 +1,12 @@
-import { NextRequest, NextResponse } from "next/server";
+import { after, NextRequest, NextResponse } from "next/server";
 import { Prisma } from "@prisma/client";
 import { prisma } from "@/lib/prisma";
 import { readQuote, checkoutError } from "@/lib/checkout";
 import { paypalRequest } from "@/lib/paypalServer";
 import { rateLimit } from "@/lib/rateLimit";
 import { hasPaymentTestItem } from '@/lib/paymentTest';
+import { visitIdSchema } from '@/lib/traffic';
+import { attributeTrafficCheckout } from '@/lib/trafficCheckout';
 
 export const runtime = "nodejs";
 export const maxDuration = 60;
@@ -121,6 +123,16 @@ export async function POST(req: NextRequest) {
     );
     if (!order.id) throw new Error("PAYPAL_REQUEST_FAILED");
     await prisma.order.update({ where: { id: quote.id }, data: { paypalOrderId: order.id } });
+    const visitId = visitIdSchema.safeParse(body.trafficVisitId);
+    if (process.env.TRAFFIC_ENABLED === 'true' && visitId.success && quote.environment === 'live' && !paymentTest && !quote.personalOffer &&
+        req.headers.get('sec-gpc') !== '1' && req.headers.get('dnt') !== '1' && req.cookies.get('admin_ok')?.value !== '1' && !req.cookies.has('admin_session')) {
+      after(async () => {
+        try {
+          // Attribution is optional and cannot prevent payment or fulfillment.
+          await attributeTrafficCheckout(visitId.data, quote.id);
+        } catch { console.warn('[traffic] checkout attribution unavailable'); }
+      });
+    }
     return NextResponse.json({ ok: true, id: order.id });
   } catch (error) {
     console.error(

@@ -17,6 +17,7 @@ import { productThumbnail } from '@/lib/productThumbnail';
 import { useCart } from "@/lib/cartStore";
 import type { CatalogProduct } from "@/lib/catalog";
 import { getInitialVariant, getVariantImages } from "@/lib/productVariant";
+import { recordTraffic } from "@/lib/trafficClient";
 import { getGarment } from "@/data/garments";
 import SizeChart from "@/components/SizeChart";
 
@@ -84,6 +85,7 @@ export default function PDPClient({
       printifyProductId: variant.printifyProductId,
       printifyVariantId: variant.variantId,
     });
+    recordTraffic('add', `/products/${product.slug}`);
     setAdded(true);
   }
 

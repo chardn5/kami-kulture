@@ -1,9 +1,11 @@
+import { TrafficPreferences } from '@/components/StorefrontTraffic';
+
 export const metadata = {
   title: "Privacy Policy",
   description: "How Kami Kulture collects and uses information.",
 };
 
-const lastUpdated = "October 25, 2026";
+const lastUpdated = "November 30, 2026";
 
 export default function PrivacyPage() {
   return (
@@ -22,8 +24,10 @@ export default function PrivacyPage() {
         <ul className="list-disc space-y-1 pl-5">
           <li>Order processing and customer support</li>
           <li>Fraud prevention and security</li>
-          <li>Operational analytics (aggregate, non-identifying)</li>
+          <li>Optional first-party storefront analytics</li>
         </ul>
+        <p>When optional analytics is available and you allow it, we use a random visit ID to count store pages, cart actions, and whether a visit led to a paid order. We record broad referral categories, not full referrer URLs. We do not include names, email addresses, delivery addresses, or payment details in analytics. We remove visit records older than 90 days during daily cleanup.</p>
+        {process.env.TRAFFIC_ENABLED === 'true' && <TrafficPreferences />}
         <h2 className="text-lg font-black text-[#f6f5f7]">Third Parties</h2>
         <p>
           Payments are processed by PayPal. Transaction details may be shared with PayPal to
